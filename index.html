@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>АвтоРасчёт</title>
+<style>
+body{font-family:Arial,sans-serif;background:#edf4fc;margin:0;padding:20px;color:#183153}
+main{max-width:480px;margin:auto;background:white;padding:24px;border-radius:16px}
+input{width:100%;box-sizing:border-box;padding:12px;margin:8px 0 16px;border:1px solid #bbb;border-radius:8px}
+button{width:100%;padding:14px;background:#1267c5;color:white;border:0;border-radius:8px;font-size:17px}
+#result{font-size:22px;font-weight:bold;margin-top:20px}
+</style>
+</head>
+<body>
+<main>
+<h1>🚘 АвтоРасчёт</h1>
+<p>Бесплатный калькулятор стоимости поездки</p>
+<label>Расстояние, км<input id="km" type="number" value="350" min="0"></label>
+<label>Расход топлива, л/100 км<input id="rate" type="number" value="8" min="0"></label>
+<label>Цена топлива, ₽/л<input id="price" type="number" value="65" min="0"></label>
+<button onclick="calculate()">Рассчитать</button>
+<div id="result"></div>
+</main>
+<script>
+function calculate(){
+const k=Number(document.getElementById('km').value);
+const r=Number(document.getElementById('rate').value);
+const p=Number(document.getElementById('price').value);
+document.getElementById('result').textContent=
+[k,r,p].every(x=>Number.isFinite(x)&&x>=0)
+?'Стоимость: '+(k*r*p/100).toFixed(2)+' ₽'
+:'Проверьте значения';
+}
+calculate();
+</script>
+</body>
+</html>
