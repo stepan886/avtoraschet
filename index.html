@@ -84,15 +84,15 @@ function shareSite(){sendShare('АвтоРасчёт — автомобильн�
 function shareResult(){sendShare('Мой расчёт в АвтоРасчёте:\\n'+currentResult()+'\\nПроверьте свой маршрут: '+siteUrl)}
 </script><div aria-hidden="true" class="service-overlay" hidden="" id="serviceOverlay"><div aria-labelledby="serviceTitle" aria-modal="true" class="service-dialog" role="dialog"><button aria-label="Закрыть" class="service-close" id="serviceClose" type="button">✕</button><h3 id="serviceTitle"></h3><div class="service-links" id="serviceLinks"></div></div></div><script>
 (()=>{
-const services={"Такси": [["Яндекс Go", "https://go.yandex/ru_ru/"]], "Каршеринг": [["Яндекс Драйв", "https://drive.yandex.ru/"], ["Делимобиль", "https://delimobil.ru/"], ["Ситидрайв", "https://citydrive.ru/"], ["БелкаКар", "https://belkacar.ru/"]], "Поезд": [["РЖД", "https://www.rzd.ru/"], ["Туту.ру", "https://www.tutu.ru/"]], "Самолёт": [["Авиасейлс", "https://www.aviasales.ru/"], ["Яндекс Путешествия", "https://travel.yandex.ru/"]], "Автобус": [["Туту.ру", "https://www.tutu.ru/"], ["Яндекс Путешествия", "https://travel.yandex.ru/"]]};
+const services={"Такси": [["Яндекс Go", "https://3.redirect.appmetrica.yandex.com/route?appmetrica_tracking_id=25395763362139037"]], "Каршеринг": [["Яндекс Драйв", "https://drive.yandex.ru/"], ["Делимобиль", "https://delimobil.ru/"], ["Ситидрайв", "https://yo.onelink.me/RnAn/n"], ["БелкаКар", "https://belkacar.ru/deeplink"]], "Поезд": [["РЖД", "https://www.rzd.ru/"], ["Туту.ру", "https://www.tutu.ru/"]], "Самолёт": [["Авиасейлс", "https://www.aviasales.ru/"], ["Яндекс Путешествия", "https://travel.yandex.ru/"]], "Автобус": [["Туту.ру", "https://www.tutu.ru/"], ["Яндекс Путешествия", "https://travel.yandex.ru/"]]};
 const overlay=document.getElementById('serviceOverlay'),links=document.getElementById('serviceLinks'),title=document.getElementById('serviceTitle');
 let previous=null;
 function close(){overlay.hidden=true;overlay.setAttribute('aria-hidden','true');previous?.focus();}
 function open(name){
  const choices=services[name];if(!choices)return;
- if(choices.length===1){window.open(choices[0][1],'_blank','noopener,noreferrer');return;}
+ if(choices.length===1){window.location.assign(choices[0][1]);return;}
  previous=document.activeElement;title.textContent='Выберите сервис — '+name;links.replaceChildren();
- for(const [label,url] of choices){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;a.addEventListener('click',close);links.append(a);}
+ for(const [label,url] of choices){const a=document.createElement('a');a.href=url;if(!/redirect\.appmetrica\.yandex\.com|yo\.onelink\.me|belkacar\.ru\/deeplink/.test(url)){a.target='_blank';a.rel='noopener noreferrer';}a.textContent=label;a.addEventListener('click',close);links.append(a);}
  overlay.hidden=false;overlay.setAttribute('aria-hidden','false');document.getElementById('serviceClose').focus();
 }
 document.querySelectorAll('.vehicle-heading[data-service]').forEach(el=>{
