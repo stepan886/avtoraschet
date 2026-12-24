@@ -116,4 +116,87 @@ function currentResult(){const p=document.querySelector('.panel.active');return 
 async function sendShare(text){if(navigator.share){try{await navigator.share({title:'АвтоРасчёт',text});return}catch(e){if(e.name==='AbortError')return}}try{await navigator.clipboard.writeText(text);alert('Текст скопирован. Вставьте его в Telegram, WhatsApp или ВК.')}catch(e){prompt('Скопируйте текст:',text)}}
 function shareSite(){sendShare('АвтоРасчёт — автомобильные калькуляторы: '+siteUrl)}
 function shareResult(){sendShare('Мой расчёт в АвтоРасчёте:\\n'+currentResult()+'\\nПроверьте свой маршрут: '+siteUrl)}
+</script><script>
+function initNewYear2027() {
+  const strike = 58;
+  const test = new URLSearchParams(location.search).has('nytest');
+  const midnight = test
+    ? Date.now() + (strike + 10) * 1000
+    : new Date('2027-01-01T00:00:00+03:00').getTime();
+
+  const start = midnight - strike * 1000;
+  let closed = false;
+
+  if (Date.now() >= start + 73000) return;
+
+  const overlay = document.createElement('div');
+  overlay.style.cssText = 'display:none;position:fixed;inset:0;background:#000;z-index:2147483647;align-items:center;justify-content:center;';
+
+  overlay.innerHTML = `
+    <video playsinline muted preload="auto"
+      style="width:100%;height:100%;object-fit:contain"
+      src="Kuranty_2027_salyut_pozdravlenie.mp4">
+    </video>
+    <button style="position:absolute;bottom:25px;left:50%;transform:translateX(-50%);padding:14px;border:0;border-radius:12px;background:white;color:black">
+      Включить звук
+    </button>
+    <button style="position:absolute;right:15px;top:15px;padding:12px;border:0;border-radius:10px">
+      ✕
+    </button>`;
+
+  document.body.appendChild(overlay);
+
+  const video = overlay.querySelector('video');
+  const [sound, close] = overlay.querySelectorAll('button');
+
+  sound.onclick = () => {
+    video.muted = false;
+    video.play().then(() => {
+      sound.style.display = 'none';
+    }).catch(() => {
+      video.muted = true;
+    });
+  };
+
+  function finish() {
+    closed = true;
+    video.pause();
+    overlay.remove();
+    clearInterval(timer);
+  }
+
+  close.onclick = finish;
+  video.onended = finish;
+
+  function sync() {
+    if (closed) return;
+
+    const elapsed = (Date.now() - start) / 1000;
+
+    if (elapsed < 0) return;
+
+    if (elapsed >= (video.duration || 73)) {
+      finish();
+      return;
+    }
+
+    overlay.style.display = 'flex';
+
+    if (video.readyState >= 2) {
+      if (Math.abs(video.currentTime - elapsed) > 0.4) {
+        video.currentTime = elapsed;
+      }
+      if (video.paused) video.play().catch(() => {});
+    }
+  }
+
+  const timer = setInterval(sync, 200);
+  sync();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initNewYear2027);
+} else {
+  initNewYear2027();
+}
 </script></body></html>
